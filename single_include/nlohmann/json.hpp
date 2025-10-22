@@ -14507,6 +14507,11 @@ class json_reverse_iterator : public std::reverse_iterator<Base>
     /// access to successor
     reference operator[](difference_type n) const
     {
+        auto temp = *this + n;
+        if (temp.m_it.base() < /* beginning of container */ || 
+            temp.m_it.base() >= /* end of container */) {
+            throw std::out_of_range("json_reverse_iterator index out of bounds");
+        }
         return *(this->operator+(n));
     }
 
